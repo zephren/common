@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Checkbox Component Styles
+   Self-contained styles scoped to the Checkbox component
+   ========================================================================== */
+
+.ui-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-body);
+}
+
+.ui-checkbox-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ui-checkbox-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ui-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.ui-checkbox-disabled .ui-checkbox-input,
+.ui-checkbox-input:disabled {
+  cursor: not-allowed;
+}
+
+.ui-checkbox-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-xs, 4px);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-inverse);
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.ui-checkbox:hover:not(.ui-checkbox-disabled) .ui-checkbox-box:not(.is-disabled) {
+  border-color: var(--border-strong);
+}
+
+.ui-checkbox-box.is-checked,
+.ui-checkbox-box.is-indeterminate {
+  border-color: var(--checkbox-checked-border);
+  background-color: var(--checkbox-checked-bg);
+  color: var(--checkbox-checked-text);
+}
+
+.ui-checkbox-box.is-disabled {
+  cursor: not-allowed;
+}
+
+.ui-checkbox-label {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}

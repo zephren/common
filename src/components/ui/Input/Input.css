@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Input Component Styles
+   Self-contained styles scoped to the Input component
+   ========================================================================== */
+
+/* Form Controls (Input) - Grayscale */
+.ui-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.ui-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ui-input-container {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+}
+
+.ui-input-container:focus-within {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 2px var(--input-focus-glow);
+  background: var(--bg-secondary);
+}
+
+.ui-input-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.925rem;
+  text-align: left;
+  padding: 9px 0;
+  min-width: 0;
+}
+
+.ui-input-field::placeholder {
+  color: var(--text-muted);
+}

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Sidebar Component Styles
+   Self-contained grayscale styles scoped to the collapsible Sidebar component
+   ========================================================================== */
+
+.ui-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  min-width: 240px;
+  height: 100vh;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  border-right: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-sizing: border-box;
+  z-index: 100;
+  user-select: none;
+}
+
+.ui-sidebar--collapsed {
+  width: 68px;
+  min-width: 68px;
+}
+
+/* Sidebar Header: Brand Title and Collapse Toggle */
+.ui-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  min-height: 68px;
+  box-sizing: border-box;
+}
+
+.ui-sidebar--collapsed .ui-sidebar-header {
+  justify-content: center;
+  padding: 18px 10px;
+}
+
+.ui-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ui-sidebar-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.ui-sidebar-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-sidebar-toggle-btn.ui-button {
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+
+/* Subheader Section (e.g. Workspace Switcher) */
+.ui-sidebar-subheader {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  box-sizing: border-box;
+}
+
+.ui-sidebar--collapsed .ui-sidebar-subheader {
+  padding: 10px 6px 8px 6px;
+  align-items: center;
+}
+
+/* Primary Navigation Section */
+.ui-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 10px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Bottom Section for Account & Actions */
+.ui-sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 10px;
+  margin-top: auto;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ui-sidebar-bottom-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ui-sidebar-footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Standardized Navigation Button Item Overrides */
+.ui-sidebar-item-wrap {
+  display: flex;
+  width: 100%;
+}
+
+.ui-sidebar-item-wrap .ui-tooltip-container {
+  display: flex;
+  width: 100%;
+}
+
+.ui-sidebar-item.ui-button {
+  width: 100%;
+  justify-content: flex-start;
+  color: var(--text-secondary);
+}
+
+.ui-sidebar--collapsed .ui-sidebar-item.ui-button {
+  justify-content: center;
+  padding: 0;
+}
+
+.ui-sidebar-item.ui-button.active {
+  background: var(--tab-active-bg);
+  color: var(--tab-active-text);
+  border-color: var(--tab-active-border);
+}
+
+.ui-sidebar-badge {
+  margin-left: auto;
+}
+

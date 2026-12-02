@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Tabs Component Styles
+   Self-contained styles scoped to the Tabs component
+   ========================================================================== */
+
+/* Tabs - Grayscale */
+.ui-tab-list {
+  display: flex;
+  gap: 4px;
+  background: var(--tabs-bg);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.ui-tab-list.wrap,
+.ui-tab-list.ui-tab-list--wrap,
+.ui-tab-list--wrap {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  row-gap: 6px;
+}
+
+.ui-tab-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: all var(--transition-fast, 0.15s ease);
+}
+
+.ui-tab-trigger:hover {
+  color: var(--text-primary);
+  background: var(--tab-hover-bg);
+}
+
+.ui-tab-trigger.active {
+  color: var(--tab-active-text);
+  background: var(--tab-active-bg);
+  border-color: var(--tab-active-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-tab-badge {
+  font-size: 0.75rem;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  font-weight: 700;
+}

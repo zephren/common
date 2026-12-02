@@ -1,0 +1,93 @@
+{
+  "name": "@zephren/common",
+  "version": "0.1.0",
+  "description": "Shared UI components, styles, services, and utilities",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ui": {
+      "types": "./dist/components/ui/index.d.ts",
+      "import": "./dist/ui.js"
+    },
+    "./lib": {
+      "types": "./dist/lib/index.d.ts",
+      "import": "./dist/lib.js"
+    },
+    "./services": {
+      "types": "./dist/services/index.d.ts",
+      "import": "./dist/services.js"
+    },
+    "./styles": {
+      "types": "./dist/styles/index.d.ts",
+      "import": "./dist/styles.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles/index.css": "./dist/styles/index.css",
+    "./styles/vars.css": "./dist/styles/vars.css",
+    "./styles/shadows.css": "./dist/styles/shadows.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zephren/common.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "build:bundle": "vite build",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build:styles": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
+    "build": "bun run clean && bun run build:bundle && bun run build:types && bun run build:styles",
+    "test": "bun test",
+    "prepublishOnly": "bun run typecheck && bun run test && bun run build"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "react-router": "^7.0.0"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.34.0",
+    "@tiptap/extension-hard-break": "^3.34.0",
+    "@tiptap/extension-list": "^3.34.0",
+    "@tiptap/extension-mention": "^3.34.0",
+    "@tiptap/extension-paragraph": "^3.34.0",
+    "@tiptap/pm": "^3.34.0",
+    "@tiptap/react": "^3.34.0",
+    "@tiptap/starter-kit": "^3.34.0",
+    "@tiptap/suggestion": "^3.34.0",
+    "eventsource-client": "^1.2.0",
+    "lucide-react": "^1.75.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "react-markdown": "^10.1.0",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "tiptap-markdown": "^0.9.0",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router": "^7",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Toggle Component Styles
+   Self-contained styles scoped to the Toggle component
+   ========================================================================== */
+
+/* Switch / Toggle - Grayscale */
+.ui-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-toggle-wrapper.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-toggle-track {
+  width: 42px;
+  height: 24px;
+  background: var(--toggle-track-inactive);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  position: relative;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.ui-toggle-track.active {
+  background: var(--toggle-track-active);
+  border-color: var(--toggle-track-active-border);
+  box-shadow: none;
+}
+
+.ui-toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--toggle-thumb-bg);
+  box-shadow: var(--shadow-sm);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.15s ease;
+}
+
+.ui-toggle-track.active .ui-toggle-thumb {
+  transform: translateX(18px);
+}
+
+.ui-toggle-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ui-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}

@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Table Component Styles
+   Self-contained styles scoped to the Table component
+   ========================================================================== */
+
+.ui-table-container {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ui-table-header {
+  background: var(--table-header-bg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ui-table-body {
+  /* Table body element styles */
+}
+
+.ui-table-row {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.15s ease;
+}
+
+.ui-table-row:hover {
+  background-color: var(--table-row-hover);
+}
+
+.ui-table-row-interactive:hover {
+  background-color: var(--table-row-hover-active);
+  cursor: pointer;
+}
+
+.ui-table-head {
+  padding: 12px 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Keep a usable minimum width for ellipsis columns on narrow containers */
+.ui-table-head-ellipsis {
+  min-width: 160px;
+}
+
+.ui-table-cell {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+/* Constrain the cell to remaining table width so text truncates with an ellipsis instead of wrapping or overflowing */
+.ui-table-cell-ellipsis {
+  width: 100%;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Prevent sibling cells from wrapping when an ellipsis cell expands to fill remaining width */
+.ui-table:has(.ui-table-cell-ellipsis) .ui-table-cell:not(.ui-table-cell-ellipsis) {
+  white-space: nowrap;
+}

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Badge Component Styles
+   Self-contained styles scoped to the Badge component
+   ========================================================================== */
+
+/* Badge Component - Grayscale */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  user-select: none;
+  line-height: 1.2;
+}
+
+.ui-badge-default {
+  background: var(--badge-default-bg);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.ui-badge-primary {
+  background: var(--badge-primary-bg);
+  color: var(--badge-primary-text);
+  border-color: var(--badge-primary-border);
+}
+
+.ui-badge-success {
+  background: var(--badge-success-bg);
+  color: var(--badge-success-text);
+  border-color: var(--badge-success-border);
+}
+
+.ui-badge-secondary {
+  background: var(--badge-default-bg);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.ui-badge-danger {
+  background: var(--badge-default-bg);
+  color: var(--accent-danger);
+  border-color: var(--border-subtle);
+}
+
+.ui-badge-warning {
+  background: var(--badge-default-bg);
+  color: var(--accent-warning);
+  border-color: var(--border-subtle);
+}
+
+.ui-badge-sm {
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  gap: 3px;
+}

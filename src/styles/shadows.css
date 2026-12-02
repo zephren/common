@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Standardized Shadow Utilities
+   Applies theme-aware elevation tokens (--shadow-sm, --shadow-md, --shadow-lg)
+   to any React component or element.
+   ========================================================================== */
+
+.shadow-none {
+  box-shadow: none;
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Step up one elevation tier on hover for interactive elements */
+.shadow-none.shadow-interactive:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadow-sm.shadow-interactive:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-md.shadow-interactive:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadow-lg.shadow-interactive:hover {
+  box-shadow: var(--shadow-lg);
+}
+

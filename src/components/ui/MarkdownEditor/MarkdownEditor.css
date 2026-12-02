@@ -1,0 +1,297 @@
+/* ==========================================================================
+   MarkdownEditor Component Styles
+   Scoped styles adhering strictly to the grayscale design system.
+   ========================================================================== */
+
+.ui-markdown-editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.ui-markdown-editor-container {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.ui-markdown-editor-container:focus-within {
+  border-color: var(--border-active);
+  box-shadow: none;
+}
+
+.ui-markdown-editor-container.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Toolbar styling */
+.ui-markdown-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: transparent;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.ui-markdown-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ui-markdown-toolbar-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.ui-markdown-toolbar-btn.active {
+  background: var(--bg-active);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.ui-markdown-toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ui-markdown-toolbar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border-default);
+  margin: 0 4px;
+}
+
+/* Editor content container */
+.ui-markdown-content {
+  padding: 12px 14px;
+  min-height: 220px;
+  cursor: text;
+}
+
+/* TipTap ProseMirror content area */
+.ui-markdown-content .ProseMirror {
+  outline: none;
+  min-height: 200px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.925rem;
+  line-height: 1.6;
+}
+
+.ui-markdown-content .ProseMirror > *:first-child {
+  margin-top: 0;
+}
+
+.ui-markdown-content .ProseMirror > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Headings */
+.ui-markdown-content .ProseMirror h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1rem 0 0.5rem;
+  color: var(--text-primary);
+}
+
+.ui-markdown-content .ProseMirror h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.85rem 0 0.4rem;
+  color: var(--text-primary);
+}
+
+.ui-markdown-content .ProseMirror h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0.75rem 0 0.35rem;
+  color: var(--text-primary);
+}
+
+/* Paragraphs and basic text */
+.ui-markdown-content .ProseMirror p {
+  margin: 0 0 0.75rem;
+  min-height: 1.5em;
+}
+
+/* Lists */
+.ui-markdown-content .ProseMirror ul,
+.ui-markdown-content .ProseMirror ol {
+  padding-left: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.ui-markdown-content .ProseMirror li {
+  margin-bottom: 0.25rem;
+}
+
+.ui-markdown-content .ProseMirror li ul,
+.ui-markdown-content .ProseMirror li ol {
+  margin: 0.25rem 0 0;
+}
+
+/* Task Lists (Checkboxes) */
+.ui-markdown-content .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ui-markdown-content .ProseMirror li ul[data-type="taskList"] {
+  padding-left: 1.5rem;
+  margin: 0.25rem 0 0;
+}
+
+.ui-markdown-content .ProseMirror li[data-type="taskItem"] {
+  list-style: none;
+}
+
+/* Blockquotes - consistent border all around */
+.ui-markdown-content .ProseMirror blockquote {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin: 0 0 0.75rem;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Inline code and code blocks */
+.ui-markdown-content .ProseMirror code {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85em;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 1px 4px;
+  color: var(--text-primary);
+}
+
+.ui-markdown-content .ProseMirror pre {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 0 0 0.75rem;
+  overflow-x: auto;
+}
+
+.ui-markdown-content .ProseMirror pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+/* Horizontal Rule */
+.ui-markdown-content .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 1.25rem 0;
+}
+
+/* Footer Syntax Hints */
+.ui-markdown-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  background: transparent;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.ui-markdown-syntax-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ui-markdown-syntax-tag {
+  font-family: var(--font-mono, monospace);
+  color: var(--text-secondary);
+}
+
+/* Hint & Error Text */
+.ui-markdown-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ui-markdown-error {
+  font-size: 0.75rem;
+  color: var(--accent-danger);
+}
+
+/* Mention Badges (Solidified Mentions) */
+.ui-mention-node {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  margin: 0 1px;
+  background: var(--bg-hover, #f3f3f3);
+  border: 1px solid var(--border-subtle, #e0e0e0);
+  border-radius: var(--radius-sm, 4px);
+  color: var(--text-primary, #111111);
+  font-weight: 500;
+  font-size: 0.9em;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: all;
+  transition: background-color 0.15s ease, border-color 0.15s ease, text-decoration 0.15s ease;
+  white-space: nowrap;
+}
+
+.ui-mention-node:hover {
+  background: var(--bg-active, #ebebeb);
+  border-color: var(--border-default, #cccccc);
+  text-decoration: underline;
+}
+
+/* Deleted Mention Badges */
+.ui-mention-node.ui-mention-node--deleted {
+  border-style: dashed;
+  border-color: var(--accent-danger, #dc2626);
+  color: var(--accent-danger, #dc2626);
+  opacity: 0.85;
+  text-decoration: line-through;
+  gap: 5px;
+}
+
+.ui-mention-node.ui-mention-node--deleted::after {
+  content: "DELETED";
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: var(--accent-danger, #dc2626);
+  color: var(--bg-surface, #ffffff);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+

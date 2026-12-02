@@ -1,0 +1,56 @@
+/* ==========================================================================
+   EmptyState Component Styles
+   Standardized dashed empty state card shared across application views
+   ========================================================================== */
+
+.ui-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 24px;
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-md);
+  gap: var(--space-3, 12px);
+}
+
+.ui-empty-state--compact {
+  padding: 48px 20px;
+  border-radius: var(--radius-md, 8px);
+  gap: var(--space-2, 8px);
+  margin-top: 24px;
+}
+
+.ui-empty-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.ui-empty-state-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ui-empty-state-desc {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.ui-empty-state-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}

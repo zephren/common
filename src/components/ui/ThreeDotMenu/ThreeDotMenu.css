@@ -1,0 +1,98 @@
+/* ==========================================================================
+   ThreeDotMenu Component Styles
+   Scoped styles for the contextual 3-dot dropdown menu (Grayscale Theme)
+   ========================================================================== */
+
+/* Outer wrapper positioning the trigger button and anchor for the popover */
+.ui-three-dot-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Standardized square dimensions for the icon trigger button */
+.ui-three-dot-menu-trigger.ui-button {
+  padding: 0;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-three-dot-menu-trigger.ui-button-sm {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+}
+
+.ui-three-dot-menu-trigger.ui-button-lg {
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+}
+
+.ui-three-dot-menu-trigger--active.ui-button {
+  background: var(--pill-hover-bg, rgba(255, 255, 255, 0.05));
+  border-color: var(--border-strong);
+}
+
+/* Floating Dropdown Actions Popover rendered into document.body via Portal */
+.ui-three-dot-menu-dropdown {
+  position: fixed;
+  z-index: 9999;
+  min-width: 160px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: ui-three-dot-menu-fade-in 0.15s ease-out;
+}
+
+@keyframes ui-three-dot-menu-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropdown menu item button formatting (overriding default Button centering) */
+.ui-three-dot-menu-item.ui-button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  height: 34px;
+  font-size: 0.875rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+  gap: 10px;
+}
+
+.ui-three-dot-menu-item.ui-button:hover:not(:disabled) {
+  background: var(--pill-hover-bg, var(--btn-bg-hover));
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+/* Danger variant formatting using the semantic danger accent */
+.ui-three-dot-menu-item--danger.ui-button {
+  color: var(--accent-danger);
+}
+
+.ui-three-dot-menu-item--danger.ui-button:hover:not(:disabled) {
+  background: var(--btn-danger-bg, var(--pill-hover-bg));
+  border-color: var(--btn-danger-border, var(--border-subtle));
+  color: var(--accent-danger-hover, var(--accent-danger));
+}

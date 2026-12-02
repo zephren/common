@@ -1,0 +1,24 @@
+/* ==========================================================================
+   ThemeToggle Component Styles
+   Scoped styles for the light/dark mode theme toggle
+   ========================================================================== */
+
+.ui-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-theme-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+

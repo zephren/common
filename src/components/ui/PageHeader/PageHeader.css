@@ -1,0 +1,55 @@
+/* ==========================================================================
+   PageHeader Component Styles
+   Standardized header row for main views
+   ========================================================================== */
+
+.ui-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.ui-page-header-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Grow to fill available space and wrap description down to 280px before wrapping actions */
+  flex: 1 1 280px;
+  /* Allow shrinking below flex-basis on viewports narrower than 280px */
+  min-width: 0;
+}
+
+.ui-page-header-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ui-page-header-title > svg {
+  /* Prevent the title icon from shrinking when a long title wraps */
+  flex-shrink: 0;
+}
+
+.ui-page-header-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.ui-page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  /* Keep wrapped actions constrained to the header width on narrow screens */
+  max-width: 100%;
+}
+

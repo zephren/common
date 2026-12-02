@@ -1,0 +1,174 @@
+/* ==========================================================================
+   LoadingOverlay Component Styles
+   Grayscale backdrop and centered status card for workspace/view transitions
+   ========================================================================== */
+
+.ui-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 500;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: uiLoadingOverlayFadeIn 0.16s ease-out !important;
+}
+
+.ui-loading-overlay--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+}
+
+@keyframes uiLoadingOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Sticky viewport wrapper keeps the card centered even when the parent container is tall */
+.ui-loading-overlay-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.ui-loading-overlay-card.ui-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: uiLoadingOverlayCardEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes uiLoadingOverlayCardEnter {
+  from {
+    transform: translateY(8px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.ui-loading-overlay-body.ui-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 24px 24px;
+  gap: 14px;
+}
+
+/* Dual-ring icon container with spinning outer indicator */
+.ui-loading-overlay-icon-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.ui-loading-overlay-spinner-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-loading-overlay-spinner {
+  animation: uiLoadingOverlaySpin 0.85s linear infinite !important;
+}
+
+@keyframes uiLoadingOverlaySpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ui-loading-overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.ui-loading-overlay-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-loading-overlay-subtitle {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Subtle indeterminate progress track at the bottom of the card */
+.ui-loading-overlay-progress-track {
+  width: 100%;
+  height: 3px;
+  background: var(--border-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.ui-loading-overlay-progress-bar {
+  width: 45%;
+  height: 100%;
+  background: var(--text-secondary);
+  border-radius: var(--radius-full);
+  animation: uiLoadingOverlayProgress 1.1s ease-in-out infinite !important;
+}
+
+@keyframes uiLoadingOverlayProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(230%);
+  }
+}
+

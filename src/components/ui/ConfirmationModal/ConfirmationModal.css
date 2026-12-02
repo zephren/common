@@ -1,0 +1,96 @@
+/* ==========================================================================
+   ConfirmationModal Component Styles
+   Self-contained styles scoped to the common ConfirmationModal component.
+   Strictly grayscale adhering to design tokens.
+   ========================================================================== */
+
+.ui-confirm-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ui-confirm-modal-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md, 8px);
+  color: var(--text-primary);
+}
+
+.ui-confirm-modal-alert-icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.ui-confirm-modal-alert-text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ui-confirm-modal-alert-text strong {
+  color: var(--text-primary);
+}
+
+.ui-confirm-modal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ui-confirm-modal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+}
+
+.ui-confirm-modal-item-icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.ui-confirm-modal-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ui-confirm-modal-item-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ui-confirm-modal-item-desc {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.ui-confirm-modal-error {
+  font-size: 0.8125rem;
+  color: var(--accent-danger);
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm, 6px);
+}
+
+.ui-confirm-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+

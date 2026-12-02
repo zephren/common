@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Textarea Component Styles
+   Self-contained styles scoped to the Textarea component
+   ========================================================================== */
+
+.ui-textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.ui-textarea-container {
+  display: flex;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+}
+
+.ui-textarea-container:focus-within {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 2px var(--input-focus-glow);
+  background: var(--bg-secondary);
+}
+
+.ui-textarea-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.925rem;
+  line-height: 1.5;
+  text-align: left;
+  min-width: 0;
+  resize: vertical;
+}
+
+.ui-textarea-field::placeholder {
+  color: var(--text-muted);
+}
+
+.ui-textarea-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ui-textarea-error {
+  font-size: 0.75rem;
+  color: var(--accent-danger);
+}

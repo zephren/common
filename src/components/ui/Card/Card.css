@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Card Component Styles
+   Self-contained styles scoped to the Card component
+   ========================================================================== */
+
+/* Card Component - Grayscale */
+.ui-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ui-card-interactive {
+  cursor: pointer;
+}
+
+.ui-card-interactive:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-default);
+}
+
+.ui-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ui-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ui-card-body {
+  padding: 20px;
+}
+
+.ui-card-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--card-footer-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Small Card Variant */
+.ui-card-sm {
+  border-radius: var(--radius-md);
+}
+
+.ui-card-sm .ui-card-header {
+  padding: 10px 14px;
+}
+
+.ui-card-sm .ui-card-title {
+  font-size: 0.875rem;
+}
+
+.ui-card-sm .ui-card-body {
+  padding: 12px 14px;
+}
+
+.ui-card-sm .ui-card-footer {
+  padding: 8px 14px;
+}

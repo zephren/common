@@ -1,0 +1,1 @@
+The components/ui directory is ONLY for shared, standardized, UI components that are used across multiple applications/packages. These are components that could be used for ANY application. Components that are specific to a subset of applications should not be added here.

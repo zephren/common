@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Button Component Styles
+   Self-contained styles scoped to the Button component
+   ========================================================================== */
+
+/* Button Component - Uniform Base Formatting */
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  box-shadow: none;
+  line-height: 1;
+}
+
+.ui-button:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  color: var(--btn-text-hover);
+}
+
+.ui-button:active:not(:disabled) {
+  background: var(--btn-bg-active);
+  border-color: var(--btn-border-hover);
+}
+
+.ui-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Standardized Button Sizes - The ONLY ok button variance */
+.ui-button-sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+  gap: 6px;
+}
+
+.ui-button-md {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+  gap: 8px;
+}
+
+.ui-button-lg {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 0.975rem;
+  gap: 10px;
+}
+
+/* Uniform formatting enforced across neutral variant classes */
+.ui-button-secondary,
+.ui-button-outline,
+.ui-button-ghost,
+.ui-button-accent,
+.ui-button-warning {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--btn-text);
+  box-shadow: none;
+}
+
+/* Primary variant uses dedicated tokens (defaults to neutral in grayscale common) */
+.ui-button-primary {
+  background: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-border);
+  color: var(--btn-primary-text);
+  box-shadow: none;
+}
+
+.ui-button-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+/* Danger variant uses subtle tinted red tokens for destructive actions */
+.ui-button-danger {
+  background: var(--btn-danger-bg);
+  border: 1px solid var(--btn-danger-border);
+  color: var(--btn-danger-text);
+  box-shadow: none;
+}
+
+.ui-button-secondary:hover:not(:disabled),
+.ui-button-outline:hover:not(:disabled),
+.ui-button-accent:hover:not(:disabled),
+.ui-button-warning:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  color: var(--btn-text-hover);
+  box-shadow: none;
+  transform: none;
+}
+
+.ui-button-primary:hover:not(:disabled) {
+  background: var(--btn-primary-bg-hover);
+  border-color: var(--btn-primary-border-hover);
+  color: var(--btn-primary-text-hover);
+  box-shadow: none;
+  transform: none;
+}
+
+.ui-button-primary:active:not(:disabled) {
+  background: var(--btn-primary-bg-active);
+  border-color: var(--btn-primary-border-hover);
+}
+
+.ui-button-ghost:hover:not(:disabled) {
+  background: var(--pill-hover-bg);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.ui-button-danger:hover:not(:disabled) {
+  background: var(--btn-danger-bg-hover);
+  border-color: var(--btn-danger-border-hover);
+  color: var(--btn-danger-text-hover);
+  box-shadow: none;
+  transform: none;
+}
+
+.ui-button-danger:active:not(:disabled) {
+  background: var(--btn-danger-bg-active);
+  border-color: var(--btn-danger-border-hover);
+}
