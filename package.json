@@ -55,7 +55,7 @@
     "build:types": "tsc -p tsconfig.build.json",
     "build:styles": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
     "build": "bun run clean && bun run build:bundle && bun run build:types && bun run build:styles",
-    "package:publish": "bun src/cli/bumpVersion/index.ts && git add . && git commit -m 'Publish'",
+    "package:publish": "bun src/cli/bumpVersion/index.ts && git add . && git commit -m 'Publish' && git push",
     "test": "bun test",
     "prepublishOnly": "bun run typecheck && bun run test && bun run build"
   },
