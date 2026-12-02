@@ -1,11 +1,14 @@
 {
   "name": "@zephren/common",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared UI components, styles, services, and utilities",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "bump-version": "./dist/bin/bump-version.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -52,6 +55,7 @@
     "build:types": "tsc -p tsconfig.build.json",
     "build:styles": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
     "build": "bun run clean && bun run build:bundle && bun run build:types && bun run build:styles",
+    "package:publish": "bun src/cli/bumpVersion/index.ts && git add . && git commit -m 'Publish'",
     "test": "bun test",
     "prepublishOnly": "bun run typecheck && bun run test && bun run build"
   },
