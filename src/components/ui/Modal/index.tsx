@@ -3,6 +3,9 @@ import { X } from "lucide-react";
 import { Button } from "../Button";
 import "./Modal.css";
 
+// Stack of currently open modal tokens so Escape only dismisses the topmost modal
+const openModalStack: symbol[] = [];
+
 export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -50,15 +53,36 @@ export const Modal: React.FC<ModalProps> = ({
     mouseDownTargetRef.current = null;
   }, [isOpen]);
 
+  // Keep latest onClose in a ref so re-renders never re-register or reorder the modal stack
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Register open modal in the stack and handle Escape only when this modal is topmost
   useEffect(() => {
+    if (!isOpen) return;
+
+    const modalToken = Symbol("modal");
+    openModalStack.push(modalToken);
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        onClose();
+      if (
+        e.key === "Escape" &&
+        !e.repeat &&
+        openModalStack[openModalStack.length - 1] === modalToken
+      ) {
+        onCloseRef.current();
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      const index = openModalStack.lastIndexOf(modalToken);
+      if (index !== -1) {
+        openModalStack.splice(index, 1);
+      }
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

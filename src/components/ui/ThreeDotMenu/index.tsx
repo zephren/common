@@ -26,7 +26,7 @@ export interface ThreeDotMenuItem {
   /** Optional leading Lucide icon */
   icon?: React.ReactNode;
   /** Action handler invoked when this item is clicked */
-  onClick: () => void;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   /** Visual variant (standard grayscale or danger accent) */
   variant?: "default" | "danger";
   /** Whether this menu item is disabled */
@@ -180,11 +180,14 @@ export const ThreeDotMenu: React.FC<ThreeDotMenuProps> = ({
   };
 
   // Trigger item action and dismiss the popover
-  const handleItemClick = (e: React.MouseEvent, item: ThreeDotMenuItem) => {
+  const handleItemClick = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    item: ThreeDotMenuItem,
+  ) => {
     e.stopPropagation();
     if (!item.disabled) {
       setIsOpen(false);
-      item.onClick();
+      item.onClick(e);
     }
   };
 
