@@ -17,6 +17,7 @@ const useIsomorphicLayoutEffect =
 const VIEWPORT_MARGIN = 8;
 const MENU_GAP = 4;
 const DEFAULT_LIST_MAX_HEIGHT = 240;
+const TYPEAHEAD_RESET_MS = 700;
 
 /**
  * Dropdown option contract for generic item representation.
@@ -118,7 +119,27 @@ export const Dropdown = <T extends string | number = string>({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const optionsListRef = useRef<HTMLDivElement>(null);
+  const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  // Track what caused the latest highlight change so scroll behavior matches the interaction
+  const navigationSourceRef = useRef<"open" | "keyboard" | "mouse" | null>(
+    null,
+  );
+  // Ignore mouseenter events triggered by keyboard-driven scroll until the pointer actually moves
+  const ignoreMouseEnterRef = useRef(false);
+  // Type-ahead buffer and idle reset timer for jumping to matching options by typing
+  const typeaheadBufferRef = useRef("");
+  const typeaheadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearTypeahead = useCallback(() => {
+    typeaheadBufferRef.current = "";
+    if (typeaheadTimerRef.current !== null) {
+      clearTimeout(typeaheadTimerRef.current);
+      typeaheadTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearTypeahead, [clearTypeahead]);
 
   // Open/closed state and computed viewport coordinates for the portaled menu
   const [isOpen, setIsOpen] = useState(false);
@@ -213,19 +234,10 @@ export const Dropdown = <T extends string | number = string>({
     if (searchValue === undefined) {
       setInternalQuery("");
     }
+    clearTypeahead();
+    navigationSourceRef.current = null;
+    ignoreMouseEnterRef.current = false;
     setHighlightedIndex(-1);
-  };
-
-  // Toggle open state
-  const handleToggle = () => {
-    if (disabled) return;
-    if (!isOpen) {
-      updatePosition();
-      setIsOpen(true);
-      setHighlightedIndex(-1);
-    } else {
-      handleClose();
-    }
   };
 
   // Auto-focus search input when menu opens
@@ -265,6 +277,45 @@ export const Dropdown = <T extends string | number = string>({
       updatePosition();
     }
   }, [isOpen, updatePosition, filteredOptions.length, showCreatable]);
+
+  // Keep the highlighted option scrolled into view on open (centered) and on arrow-key navigation (minimal scroll)
+  useIsomorphicLayoutEffect(() => {
+    if (!isOpen || highlightedIndex < 0) return;
+
+    const source = navigationSourceRef.current;
+    if (source !== "open" && source !== "keyboard") return;
+
+    const listEl = optionsListRef.current;
+    const targetEl = optionRefs.current[highlightedIndex];
+    if (!listEl || !targetEl) return;
+
+    const listRect = listEl.getBoundingClientRect();
+    const targetRect = targetEl.getBoundingClientRect();
+
+    if (source === "open") {
+      // Center the initially selected option in the scroll viewport, clamped to valid scroll bounds
+      const targetTopInList = targetRect.top - listRect.top + listEl.scrollTop;
+      const centeredScrollTop =
+        targetTopInList - (listEl.clientHeight - targetRect.height) / 2;
+      const maxScrollTop = Math.max(0, listEl.scrollHeight - listEl.clientHeight);
+      listEl.scrollTop = Math.max(0, Math.min(centeredScrollTop, maxScrollTop));
+    } else if (source === "keyboard") {
+      // Scroll only when the keyboard-highlighted option falls outside the visible viewport
+      const styles = getComputedStyle(listEl);
+      const paddingTop = parseFloat(styles.paddingTop) || 0;
+      const paddingBottom = parseFloat(styles.paddingBottom) || 0;
+
+      if (targetRect.top < listRect.top + paddingTop) {
+        listEl.scrollTop -= listRect.top + paddingTop - targetRect.top;
+        ignoreMouseEnterRef.current = true;
+      } else if (targetRect.bottom > listRect.bottom - paddingBottom) {
+        listEl.scrollTop += targetRect.bottom - (listRect.bottom - paddingBottom);
+        ignoreMouseEnterRef.current = true;
+      }
+    }
+
+    navigationSourceRef.current = null;
+  }, [isOpen, highlightedIndex]);
 
   // Re-align floating menu on scroll or window resize while open
   useEffect(() => {
@@ -315,6 +366,145 @@ export const Dropdown = <T extends string | number = string>({
   // Total selectable items (filtered options + optional creatable item)
   const totalItems = filteredOptions.length + (showCreatable ? 1 : 0);
   const creatableIndex = showCreatable ? filteredOptions.length : -1;
+  optionRefs.current.length = totalItems;
+
+  // Check whether an index in the rendered option list (including creatable) is disabled
+  const isIndexDisabled = (idx: number): boolean => {
+    if (idx >= 0 && idx < filteredOptions.length) {
+      return Boolean(filteredOptions[idx]?.disabled);
+    }
+    return false;
+  };
+
+  // Step forward or backward with wrap-around, skipping disabled options
+  const getNextEnabledIndex = (
+    currentIndex: number,
+    direction: 1 | -1,
+  ): number => {
+    if (totalItems === 0) return -1;
+
+    let nextIndex =
+      currentIndex < 0
+        ? direction === 1
+          ? 0
+          : totalItems - 1
+        : (currentIndex + direction + totalItems) % totalItems;
+
+    for (let checked = 0; checked < totalItems; checked++) {
+      if (!isIndexDisabled(nextIndex)) {
+        return nextIndex;
+      }
+      nextIndex = (nextIndex + direction + totalItems) % totalItems;
+    }
+
+    return -1;
+  };
+
+  // Open dropdown, starting highlight at an explicit index, stepped from selected, or at selected
+  const handleOpen = (optionsArg?: {
+    stepDirection?: 1 | -1;
+    initialIndex?: number;
+  }) => {
+    updatePosition();
+    const selectedIdx = filteredOptions.findIndex((opt) => opt.value === value);
+    const initialIdx =
+      optionsArg?.initialIndex !== undefined
+        ? optionsArg.initialIndex
+        : optionsArg?.stepDirection
+          ? getNextEnabledIndex(selectedIdx, optionsArg.stepDirection)
+          : selectedIdx;
+    navigationSourceRef.current = "open";
+    ignoreMouseEnterRef.current = false;
+    setHighlightedIndex(initialIdx);
+    setIsOpen(true);
+    if (!searchable && !creatable) {
+      triggerRef.current?.focus();
+    }
+  };
+
+  // Find the first enabled option whose label starts with prefix, starting from startIndex with wrap-around
+  const findTypeaheadMatch = (prefix: string, startIndex: number): number => {
+    const count = filteredOptions.length;
+    if (count === 0) return -1;
+
+    const normalizedStart = ((startIndex % count) + count) % count;
+    for (let offset = 0; offset < count; offset++) {
+      const idx = (normalizedStart + offset) % count;
+      const opt = filteredOptions[idx];
+      if (!opt.disabled && opt.label.toLowerCase().startsWith(prefix)) {
+        return idx;
+      }
+    }
+    return -1;
+  };
+
+  // Handle printable character type-ahead to jump to matching options
+  const handleTypeaheadKey = (key: string): boolean => {
+    const char = key.toLowerCase();
+    const prevBuffer = typeaheadBufferRef.current;
+
+    // Ignore leading space so Space doesn't accidentally trigger type-ahead
+    if (char === " " && prevBuffer.length === 0) {
+      return false;
+    }
+
+    const nextBuffer = prevBuffer + char;
+    if (typeaheadTimerRef.current !== null) {
+      clearTimeout(typeaheadTimerRef.current);
+    }
+    typeaheadTimerRef.current = setTimeout(() => {
+      typeaheadBufferRef.current = "";
+      typeaheadTimerRef.current = null;
+    }, TYPEAHEAD_RESET_MS);
+
+    const currentIdx = isOpen
+      ? highlightedIndex
+      : filteredOptions.findIndex((opt) => opt.value === value);
+
+    // Try matching the full accumulated prefix first
+    let matchIdx = findTypeaheadMatch(nextBuffer, 0);
+    if (matchIdx !== -1) {
+      typeaheadBufferRef.current = nextBuffer;
+    } else if (
+      prevBuffer.length > 0 &&
+      prevBuffer.split("").every((c) => c === char)
+    ) {
+      // Repeated single-letter press (e.g. "s", "s") cycles through options starting with that letter
+      typeaheadBufferRef.current = char;
+      matchIdx = findTypeaheadMatch(char, currentIdx + 1);
+    } else {
+      typeaheadBufferRef.current = nextBuffer;
+    }
+
+    if (matchIdx === -1) {
+      return false;
+    }
+
+    if (!isOpen) {
+      handleOpen({ initialIndex: matchIdx });
+    } else {
+      navigationSourceRef.current = "keyboard";
+      setHighlightedIndex(matchIdx);
+    }
+    return true;
+  };
+
+  // Toggle open state
+  const handleToggle = () => {
+    if (disabled) return;
+    if (!isOpen) {
+      handleOpen();
+    } else {
+      handleClose();
+    }
+  };
+
+  // Update highlight from mouse hover unless suppressed by an active keyboard scroll
+  const handleOptionMouseEnter = (idx: number) => {
+    if (ignoreMouseEnterRef.current) return;
+    navigationSourceRef.current = "mouse";
+    setHighlightedIndex(idx);
+  };
 
   // Commit selected option
   const handleSelect = (option: DropdownOption<T>) => {
@@ -335,11 +525,33 @@ export const Dropdown = <T extends string | number = string>({
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (disabled) return;
 
-    if (!isOpen) {
-      if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter") {
+    // Printable character type-ahead when not typing inside the embedded search input
+    const isTypingInInput =
+      e.target instanceof HTMLInputElement ||
+      e.target instanceof HTMLTextAreaElement;
+    if (
+      !isTypingInInput &&
+      e.key.length === 1 &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey
+    ) {
+      if (handleTypeaheadKey(e.key)) {
         e.preventDefault();
-        updatePosition();
-        setIsOpen(true);
+      }
+      return;
+    }
+
+    if (!isOpen) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        handleOpen({ stepDirection: 1 });
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        handleOpen({ stepDirection: -1 });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        handleOpen();
       }
       return;
     }
@@ -353,13 +565,15 @@ export const Dropdown = <T extends string | number = string>({
 
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setHighlightedIndex((prev) => (prev + 1 >= totalItems ? 0 : prev + 1));
+      navigationSourceRef.current = "keyboard";
+      setHighlightedIndex((prev) => getNextEnabledIndex(prev, 1));
       return;
     }
 
     if (e.key === "ArrowUp") {
       e.preventDefault();
-      setHighlightedIndex((prev) => (prev <= 0 ? totalItems - 1 : prev - 1));
+      navigationSourceRef.current = "keyboard";
+      setHighlightedIndex((prev) => getNextEnabledIndex(prev, -1));
       return;
     }
 
@@ -480,7 +694,13 @@ export const Dropdown = <T extends string | number = string>({
             )}
 
             {/* Scrollable Options List */}
-            <div ref={optionsListRef} className="ui-dropdown-options-list">
+            <div
+              ref={optionsListRef}
+              className="ui-dropdown-options-list"
+              onMouseMove={() => {
+                ignoreMouseEnterRef.current = false;
+              }}
+            >
               {filteredOptions.length === 0 && !showCreatable ? (
                 <div className="ui-dropdown-empty">No options found</div>
               ) : (
@@ -492,10 +712,13 @@ export const Dropdown = <T extends string | number = string>({
                     return (
                       <div
                         key={String(opt.value)}
+                        ref={(el) => {
+                          optionRefs.current[idx] = el;
+                        }}
                         role="option"
                         aria-selected={isSelected}
                         onClick={() => handleSelect(opt)}
-                        onMouseEnter={() => setHighlightedIndex(idx)}
+                        onMouseEnter={() => handleOptionMouseEnter(idx)}
                         className={`ui-dropdown-option ${
                           isSelected ? "selected" : ""
                         } ${isHighlighted ? "highlighted" : ""} ${
@@ -510,10 +733,13 @@ export const Dropdown = <T extends string | number = string>({
                   return (
                     <div
                       key={String(opt.value)}
+                      ref={(el) => {
+                        optionRefs.current[idx] = el;
+                      }}
                       role="option"
                       aria-selected={isSelected}
                       onClick={() => handleSelect(opt)}
-                      onMouseEnter={() => setHighlightedIndex(idx)}
+                      onMouseEnter={() => handleOptionMouseEnter(idx)}
                       className={`ui-dropdown-option ${
                         isSelected ? "selected" : ""
                       } ${isHighlighted ? "highlighted" : ""} ${
@@ -558,10 +784,13 @@ export const Dropdown = <T extends string | number = string>({
               {/* Creatable Custom Option */}
               {showCreatable && (
                 <div
+                  ref={(el) => {
+                    optionRefs.current[creatableIndex] = el;
+                  }}
                   role="option"
                   aria-selected={false}
                   onClick={() => handleCreate(trimmedQuery)}
-                  onMouseEnter={() => setHighlightedIndex(creatableIndex)}
+                  onMouseEnter={() => handleOptionMouseEnter(creatableIndex)}
                   className={`ui-dropdown-option ui-dropdown-create-option ${
                     highlightedIndex === creatableIndex ? "highlighted" : ""
                   }`.trim()}
